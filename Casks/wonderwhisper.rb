@@ -14,7 +14,7 @@ cask "wonderwhisper" do
 
   # The app updates itself through Sparkle, so Homebrew should not fight it.
   auto_updates true
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "WonderWhisper.app"
 
