@@ -9,6 +9,10 @@ cask "wonderwhisper" do
 
   livecheck do
     url :url
+    # Releases are tagged by date (2026-07-26). Homebrew's default regex only matches
+    # dot-separated semver, so without this livecheck resolves to an empty version and
+    # `brew audit` fails.
+    regex(/^v?(\d{4}-\d{2}-\d{2}(?:\.\d+)?)$/i)
     strategy :github_latest
   end
 
