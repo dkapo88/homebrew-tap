@@ -1,0 +1,32 @@
+cask "wonderwhisper" do
+  version "2026-07-26"
+  sha256 "ba8bc93322f6228e944aaaca5dcad48cddab479750f3f0ba763806b5e7539060"
+
+  url "https://github.com/dkapo88/WonderWhisper-macOS/releases/download/#{version}/WonderWhisper-#{version}.dmg"
+  name "WonderWhisper"
+  desc "Voice-first productivity app: dictation, meeting notes, and live context"
+  homepage "https://github.com/dkapo88/WonderWhisper-macOS"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  # The app updates itself through Sparkle, so Homebrew should not fight it.
+  auto_updates true
+  depends_on macos: ">= :sequoia"
+
+  app "WonderWhisper.app"
+
+  uninstall quit: "com.danekapoor.hermeswhisper"
+
+  # Deliberately NOT zapping ~/Library/Application Support/HermesWhisper by default:
+  # it holds the user's meeting recordings and dictation history. `brew uninstall --zap`
+  # removes it explicitly.
+  zap trash: [
+    "~/Library/Application Support/HermesWhisper",
+    "~/Library/Preferences/com.danekapoor.hermeswhisper.plist",
+    "~/Library/Caches/com.danekapoor.hermeswhisper",
+    "~/Library/HTTPStorages/com.danekapoor.hermeswhisper",
+  ]
+end
