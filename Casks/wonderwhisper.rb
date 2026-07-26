@@ -1,6 +1,6 @@
 cask "wonderwhisper" do
-  version "2026-07-26"
-  sha256 "ba8bc93322f6228e944aaaca5dcad48cddab479750f3f0ba763806b5e7539060"
+  version "2026-07-27.1"
+  sha256 "949bc12a413007ffdedb8b894dc0583051ef8a961eaafafe9f28af1d59fe8aef"
 
   url "https://github.com/dkapo88/WonderWhisper-macOS/releases/download/#{version}/WonderWhisper-#{version}.dmg"
   name "WonderWhisper"
