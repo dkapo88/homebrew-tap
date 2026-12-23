@@ -30,8 +30,8 @@ cask "wonderwhisper" do
   # removes it explicitly.
   zap trash: [
     "~/Library/Application Support/HermesWhisper",
-    "~/Library/Preferences/com.danekapoor.hermeswhisper.plist",
     "~/Library/Caches/com.danekapoor.hermeswhisper",
     "~/Library/HTTPStorages/com.danekapoor.hermeswhisper",
+    "~/Library/Preferences/com.danekapoor.hermeswhisper.plist",
   ]
 end
