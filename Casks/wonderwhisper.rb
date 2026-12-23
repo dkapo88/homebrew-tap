@@ -1,11 +1,11 @@
 cask "wonderwhisper" do
-  version "2026-07-27.1"
-  sha256 "949bc12a413007ffdedb8b894dc0583051ef8a961eaafafe9f28af1d59fe8aef"
+  version "2026-12-22.1"
+  sha256 "5302cc6bfaa34614daad8a183bc29c54a38b8c001fa4bc7b62e1d2eb89584cfa"
 
-  url "https://github.com/dkapo88/WonderWhisper-macOS/releases/download/#{version}/WonderWhisper-#{version}.dmg"
+  url "https://github.com/Smash-Dash/WonderWhisper-macOS/releases/download/#{version}/WonderWhisper-#{version}.dmg"
   name "WonderWhisper"
   desc "Voice-first productivity app: dictation, meeting notes, and live context"
-  homepage "https://github.com/dkapo88/WonderWhisper-macOS"
+  homepage "https://github.com/Smash-Dash/WonderWhisper-macOS"
 
   livecheck do
     url :url
@@ -18,6 +18,7 @@ cask "wonderwhisper" do
 
   # The app updates itself through Sparkle, so Homebrew should not fight it.
   auto_updates true
+  depends_on arch: :arm64
   depends_on macos: :sequoia
 
   app "WonderWhisper.app"
@@ -29,8 +30,8 @@ cask "wonderwhisper" do
   # removes it explicitly.
   zap trash: [
     "~/Library/Application Support/HermesWhisper",
-    "~/Library/Preferences/com.danekapoor.hermeswhisper.plist",
     "~/Library/Caches/com.danekapoor.hermeswhisper",
     "~/Library/HTTPStorages/com.danekapoor.hermeswhisper",
+    "~/Library/Preferences/com.danekapoor.hermeswhisper.plist",
   ]
 end
