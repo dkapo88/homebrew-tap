@@ -1,6 +1,6 @@
 # dkapo88/tap
 
-Homebrew tap for [WonderWhisper](https://github.com/dkapo88/WonderWhisper-macOS).
+Homebrew tap for [WonderWhisper](https://github.com/Smash-Dash/WonderWhisper-macOS).
 
 ```sh
 brew install --cask dkapo88/tap/wonderwhisper
